@@ -1,0 +1,28 @@
+FROM python:3.13
+
+WORKDIR /app
+
+# BAD: Copy everything first (breaks cache on any file change)
+COPY . .
+
+# BAD: Separate RUN for each package (creates unnecessary layers)
+RUN apt-get update
+RUN apt-get install -y curl
+RUN apt-get install -y vim
+RUN apt-get install -y wget
+
+# BAD: Cleanup in a separate layer (ghost layer - original data still in previous layers!)
+RUN rm -rf /var/lib/apt/lists/*
+
+# BAD: Install Python dependencies AFTER copying all code
+# Any change to app.py, utils.py, etc. invalidates the cache for this step too
+RUN pip install --no-cache-dir -r requirements.txt
+
+# BAD: Separate RUN for each config step (unnecessary layers)
+RUN mkdir -p /app/logs
+RUN chmod 755 /app/logs
+RUN echo "App configured" > /app/logs/setup.log
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]

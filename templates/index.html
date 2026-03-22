@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docker Best Practices - Cache &amp; Layers</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Docker Best Practices</h1>
+      <p>Cache Efficiency &amp; Layer Optimization Demo</p>
+      <p class="version">Version: {{ version }}</p>
+      <hr style="margin: 1rem 0" />
+      <p>Endpoints:</p>
+      <ul>
+        <li><code>GET /</code> - This page</li>
+        <li><code>GET /health</code> - Health check</li>
+        <li><code>GET /api/info</code> - Application info</li>
+      </ul>
+    </div>
+  </body>
+</html>
